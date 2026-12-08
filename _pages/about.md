@@ -2,7 +2,10 @@
 layout: about
 title: About
 permalink: /
-subtitle: 
+subtitle: 'Assistant Professor of Statistics<span class="sep">·</span><a href="https://www.tamu.edu/">Texas A&amp;M University</a>'
+contact_info: >- # one line under the name (email and office)
+  <span class="contact-item"><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:kbn397@tamu.edu">kbn397@tamu.edu</a></span>
+  <span class="contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>450G Blocker Building, 3143 TAMU, College Station, TX 77843-3143</span></span>
 
 profile:
   align: right
@@ -22,17 +25,17 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I'm an Assistant Professor in the  [Department of Statistics](https://artsci.tamu.edu/statistics/index.html)  at [Texas A&M University](https://www.tamu.edu/index.html). I received my Ph.D. in Statistics from <a href="https://www.utexas.edu/" style="color: #bf5700;">University of Texas at Austin</a>. I graduated from  <a href="https://soict.hust.edu.vn/" style="color: #d62728;">Hanoi University of Science and Technology</a> with a Computer Science Bachelor's degree.
-Before graduate school, I was an AI Research Resident at VinAI Research (acquired by <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program" style="color: #3253DC;"> Qualcomm AI Research</a>). During my PhD, I have also spent time working at <a href="https://www.amazon.science/" style="color: #FF9900;">Amazon</a>, <a href="https://www.tri.global/" style="color: #EB0A1E;">Toyota</a>, and  <a href="https://about.att.com/sites/labs" style="color: #067AB4 ;">AT&T</a>.
+I'm an Assistant Professor in the  [Department of Statistics](https://artsci.tamu.edu/statistics/index.html)  at [Texas A&M University](https://www.tamu.edu/index.html). I received my Ph.D. in Statistics from <a href="https://www.utexas.edu/" style="color: #bf5700;">University of Texas at Austin</a>. I graduated from  <a href="https://soict.hust.edu.vn/" style="color: #CD1628;">Hanoi University of Science and Technology</a> with a Computer Science Bachelor's degree.
+Before graduate school, I was an AI Research Resident at VinAI Research (acquired by <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program" style="color: #3253DC;"> Qualcomm AI Research</a>). During my PhD, I have also spent time working at <a href="https://www.amazon.science/" style="color: #FF9900;">Amazon</a>, <a href="https://www.tri.global/" style="color: #EB0A1E;">Toyota</a>, and  <a href="https://about.att.com/sites/labs" style="color: #009FDB;">AT&T</a>.
 
-**Office:** 450G Blocker Building, 3143 TAMU College Station, TX 77843-3143.
-
+<div class="recruit" markdown="1">
 **Prospective PhD students:** Please consider applying to [Statistics at Texas A&M University](https://artsci.tamu.edu/statistics/academics/graduate/statistics-doctoral-admissions.html). Admission decision is made by a graduate admissions committee.
+</div>
 
-<img src="{{ '/assets/intro.webp' | relative_url }}" alt="Animation of research topics generated with energy-based sliced Wasserstein distance" width="900" height="150" style="width: 100%; height: auto;">
-
-
-*(This animation is created by using my proposed [energy-based sliced Wasserstein distance](https://arxiv.org/pdf/2304.13586.pdf).)*
+<figure class="intro-figure">
+  <img src="{{ '/assets/intro.webp' | relative_url }}" alt="Animation of research topics generated with energy-based sliced Wasserstein distance" width="900" height="150">
+  <figcaption>This animation is created with my proposed <a href="https://arxiv.org/pdf/2304.13586.pdf">energy-based sliced Wasserstein distance</a>.</figcaption>
+</figure>
 
 
 

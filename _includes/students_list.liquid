@@ -1,70 +1,65 @@
+{% comment %}
+  Students page. Data: _data/students.yml (phd, undergraduate).
+  Each student: name, role, period, optional status, url, photo.
+  - photo: file name in assets/img/students/ (e.g. "seokchan.jpg"); without it,
+    a round badge with the student's initials is shown.
+  - status: "A => B" is shown as two tags joined by an arrow.
+{% endcomment %}
 {% assign s = site.data.students %}
 {% if s %}
-{% assign has_ugrad = s.undergraduate | size %}
-{% assign has_phd = s.phd | size %}
-{% if has_ugrad > 0 or has_phd > 0 %}
-<div class="students">
-  {% if has_phd > 0 %}
-  <h3 class="student-section-heading">PhD students</h3>
-  <ol class="student-list">
-    {% for student in s.phd %}
-    <li>
-      <div class="student-item">
-        <div class="name">
-          {% if student.url %}
-            <a href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>
+  {% assign has_ugrad = s.undergraduate | size %}
+  {% assign has_phd = s.phd | size %}
+  {% if has_ugrad > 0 or has_phd > 0 %}
+    <div class="students">
+      {% for group in s %}
+        {% assign key = group[0] %}
+        {% assign people = group[1] %}
+        {% if people and people.size > 0 %}
+          {% if key == 'phd' %}
+            {% assign heading = 'PhD students' %}
+          {% elsif key == 'undergraduate' %}
+            {% assign heading = 'Undergraduate students' %}
           {% else %}
-            {{ student.name }}
+            {% assign heading = key | capitalize %}
           {% endif %}
-        </div>
-        <div class="role">
-          {{ student.role }}{% if student.period %} &mdash; {{ student.period }}{% endif %}
-          {% if student.status %}
-            {% assign steps = student.status | split: '=>' %}
-            <span class="student-statuses">
-              {% for step in steps %}
-                {% unless forloop.first %}<span class="student-status-arrow" aria-label="then">&rarr;</span>{% endunless %}
-                <span class="student-status">{{ step | strip }}</span>
-              {% endfor %}
-            </span>
-          {% endif %}
-        </div>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
+          <h3 class="student-section-heading">{{ heading }}</h3>
+          <ol class="student-list">
+            {% for student in people %}
+              {% assign name_parts = student.name | split: ' ' %}
+              <li class="student-item">
+                <div class="student-avatar" aria-hidden="true">
+                  {% if student.photo %}
+                    <img src="{{ student.photo | prepend: '/assets/img/students/' | relative_url }}" alt="" loading="lazy">
+                  {% else %}
+                    {{ name_parts.first | slice: 0 }}{{ name_parts.last | slice: 0 }}
+                  {% endif %}
+                </div>
+                <div class="student-body">
+                  <div class="name">
+                    {% if student.url %}
+                      <a href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>
+                    {% else %}
+                      {{ student.name }}
+                    {% endif %}
+                  </div>
+                  <div class="role">
+                    {{ student.role }}{% if student.period %} &middot; {{ student.period }}{% endif %}
+                  </div>
+                  {% if student.status %}
+                    {% assign steps = student.status | split: '=>' %}
+                    <div class="student-statuses">
+                      {% for step in steps %}
+                        {% unless forloop.first %}<span class="student-status-arrow" aria-label="then">&rarr;</span>{% endunless %}
+                        <span class="student-status">{{ step | strip }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endif %}
-
-  {% if has_ugrad > 0 %}
-  <h3 class="student-section-heading">Undergraduate students</h3>
-  <ol class="student-list">
-    {% for student in s.undergraduate %}
-    <li>
-      <div class="student-item">
-        <div class="name">
-          {% if student.url %}
-            <a href="{{ student.url }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>
-          {% else %}
-            {{ student.name }}
-          {% endif %}
-        </div>
-        <div class="role">
-          {{ student.role }}{% if student.period %} &mdash; {{ student.period }}{% endif %}
-          {% if student.status %}
-            {% assign steps = student.status | split: '=>' %}
-            <span class="student-statuses">
-              {% for step in steps %}
-                {% unless forloop.first %}<span class="student-status-arrow" aria-label="then">&rarr;</span>{% endunless %}
-                <span class="student-status">{{ step | strip }}</span>
-              {% endfor %}
-            </span>
-          {% endif %}
-        </div>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
-  {% endif %}
-</div>
-{% endif %}
 {% endif %}

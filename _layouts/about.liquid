@@ -7,11 +7,18 @@ layout: default
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
         {{ site.last_name }}
+        <span class="native-name" lang="vi">(Nguyễn Bá <span class="font-weight-bold">Khải</span>)</span>
       {% else %}
         {{ site.title }}
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if page.contact_info %}
+      <div class="contact-info">
+        {{ page.contact_info }}
+        <span class="contact-social">{% include social.liquid %}</span>
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -44,6 +51,7 @@ layout: default
     {% if page.news and site.announcements and site.announcements.enabled %}
       <h2>
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+        <a class="see-all" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -77,6 +85,7 @@ layout: default
     {% if page.selected_papers %}
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+        <a class="see-all" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
