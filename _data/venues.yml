@@ -10,39 +10,39 @@
 
 "CVPR":
   url: https://cvpr.thecvf.com/
-  color: "#91917c"
+  color: "#5F7A1F"
 
 "AISTATS":
   url: https://aistats.org/
-  color: "#6d6875"
+  color: "#7B3F8C"
 
 "NeurIPS":
   url: https://neurips.cc/
-  color: "#0048BA"
+  color: "#3949AB"
 
 "ICML":
   url: https://icml.cc/
-  color: "#4E6C50"
+  color: "#00796B"
 
 "ICML Workshop":
   url: https://icml.cc/
-  color: "#636C4E"
+  color: "#4D8077"
 
 "ICLR":
   url: https://iclr.cc/
-  color: "#c4620e"
+  color: "#B5501A"
 
 "ICASSP":
   url: https://2023.ieeeicassp.org/
-  color: "#B08A2E"
+  color: "#8F6710"
 
 "FnTCGV":
   url: https://www.nowpublishers.com/cgv
-  color: "#2B7FB8"
+  color: "#2B6CB0"
 
 "JCGS":
   url: https://www.nowpublishers.com/cgv
-  color: "#0383a3"
+  color: "#0B6E99"
 
 Preprint:
-  color: "#6C6C6C"
+  color: "#5B6670"

@@ -97,28 +97,3 @@ body.sticky-bottom-footer {
     color: var(--global-text-color-light);
   }
 }
-
-// Publications: award badges under the venue badge.
-// Spotlight/Oral -> outlined with a star; any other award -> filled gold with a trophy.
-.publications ol.bibliography li .abbr .award {
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-
-  i {
-    margin-right: 0.2rem;
-  }
-
-  &.award-presentation {
-    background-color: rgba(128, 0, 0, 0.08);
-  }
-
-  &.award-prize {
-    color: #fff !important;
-    background-color: #b8860b;
-    border-color: #b8860b;
-  }
-}
-
-html[data-theme="dark"] .publications ol.bibliography li .abbr .award.award-presentation {
-  background-color: rgba(232, 180, 180, 0.12);
-}

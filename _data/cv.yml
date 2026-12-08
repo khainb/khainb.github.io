@@ -2,7 +2,15 @@
   type: map
   contents:
     - name: Full Name
-      value: Khai Nguyen
+      value: Khai Nguyen (Nguyễn Bá Khải)
+    - name: Position
+      value: Assistant Professor of Statistics, Texas A&M University
+    - name: Email
+      value: <a href="mailto:kbn397@tamu.edu">kbn397@tamu.edu</a>
+    - name: Office
+      value: 450G Blocker Building, 3143 TAMU, College Station, TX 77843-3143
+    - name: Profiles
+      value: <a href="https://scholar.google.com/citations?user=im5fNaQAAAAJ">Google Scholar</a> &middot; <a href="https://github.com/khainb">GitHub</a> &middot; <a href="https://www.linkedin.com/in/khai-nguyen-307895155">LinkedIn</a>
     - name: Languages
       value: English, Vietnamese
 

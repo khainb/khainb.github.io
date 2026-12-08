@@ -4,26 +4,22 @@
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
-          {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
+        {% comment %}
+          Venue badge: a two-part pill, venue name + year. The color comes from
+          _data/venues.yml (slate grey if the venue is not listed there).
+        {% endcomment %}
+        {% assign venue = site.data.venues[entry.abbr] %}
+        {% assign venue_color = venue.color | default: '#5B6670' %}
+        <abbr class="badge venue-badge w-100" style="--venue: {{ venue_color }}">
+          {%- if venue.url -%}
+            <a class="venue-name" href="{{ venue.url }}">{{ entry.abbr }}</a>
+          {%- else -%}
+            <span class="venue-name">{{ entry.abbr }}</span>
           {%- endif -%}
-          <abbr
-            class="badge rounded w-100"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif -%}
-          >
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
-            {% else %}
-              <div>{{- entry.abbr -}}</div>
-            {% endif %}
-          </abbr>
-        {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
-        {% endif %}
+          {%- if entry.year -%}
+            <span class="venue-year">{{ entry.year }}</span>
+          {%- endif -%}
+        </abbr>
       {% endif %}
       {%- if entry.award -%}
         {% assign award_lower = entry.award | downcase %}
@@ -45,7 +41,7 @@
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
           {%
             include figure.liquid
-            loading="eager"
+            loading="lazy"
             path=entry_path
             sizes = "200px"
             class="preview z-depth-1 rounded"
