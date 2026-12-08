@@ -1,13 +1,21 @@
 <!-- Metadata, OpenGraph and Schema.org -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKXM8P5V7J"></script>
+{% if site.enable_google_analytics %}
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent Mode: no ad storage for anyone (the site has no ads). Visitors in the EEA,
+  // UK and Switzerland get cookieless analytics (no banner needed); others as usual.
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+  });
   gtag('js', new Date());
-
-  gtag('config', 'G-ZKXM8P5V7J');
+  gtag('config', '{{ site.google_analytics }}');
 </script>
+{% endif %}
 {% include metadata.liquid %}
 
 <!-- Bootstrap & MDB -->

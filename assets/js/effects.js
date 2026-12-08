@@ -19,7 +19,206 @@
     copyEmail();
     publicationFilters();
     calmBanner();
+    researchCards();
+    analytics();
   });
+
+  // Google Analytics events (only when gtag is on the page; see _includes/scripts.liquid).
+  // One delegated listener, so nothing here changes how the page behaves.
+  //   paper_link      a PDF / arXiv / Code / BibTeX / Abstract / ... button on a paper
+  //   email_click     the email address in the header (copy or mail app)
+  //   cv_open         the CV page or PDF
+  //   phd_apply_click the "Prospective PhD students" link
+  //   profile_click   Scholar, GitHub, LinkedIn, ... icons in the header
+  //   research_area   a research card opened on the homepage
+  //   pub_filter      a venue chip on the Publications page
+  //   search          a search typed into the Publications search box
+  function analytics() {
+    function track(name, params) {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    }
+    function clean(text) {
+      return (text || "").replace(/\s+/g, " ").trim().slice(0, 100);
+    }
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        var el = e.target.closest("a, summary, button");
+        if (!el) return;
+
+        var paper = el.closest(".publications ol.bibliography > li");
+        if (paper && el.closest(".links")) {
+          var entry = paper.querySelector("[id]");
+          var venue = paper.querySelector(".venue-name");
+          track("paper_link", {
+            link_type: clean(el.textContent) || "link",
+            paper_id: entry ? entry.id : "",
+            paper_title: clean((paper.querySelector(".title") || {}).textContent),
+            venue: venue ? clean(venue.textContent) : "",
+            page_section: el.closest(".post article") && location.pathname === "/" ? "homepage" : "publications",
+          });
+          return;
+        }
+
+        var href = el.getAttribute("href") || "";
+        if (href.indexOf("mailto:") === 0) return track("email_click", { location: el.closest("header") ? "header" : "page" });
+        if (/\/cv\/?$|cv\.pdf$/i.test(href)) return track("cv_open", { link_url: href });
+        if (el.closest(".recruit")) return track("phd_apply_click", { link_url: href });
+        if (el.closest(".contact-icons, .social, .contact-info") && /^https?:/.test(href)) {
+          return track("profile_click", { profile: el.getAttribute("title") || el.getAttribute("aria-label") || new URL(href).hostname });
+        }
+
+        var card = el.closest(".research-card");
+        if (card && el.tagName === "SUMMARY" && !card.classList.contains("is-active")) {
+          return track("research_area", { area: clean((card.querySelector(".research-title") || {}).textContent) });
+        }
+
+        if (el.classList.contains("pub-chip")) {
+          return track("pub_filter", { filter: el.getAttribute("data-filter") });
+        }
+      },
+      true
+    );
+
+    var search = document.getElementById("bibsearch");
+    if (search) {
+      var timer;
+      search.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var q = clean(search.value);
+          if (q.length >= 3) track("search", { search_term: q });
+        }, 1500);
+      });
+    }
+  }
+
+  // Research cards on the homepage. Each card is a <details> (works without JS).
+  // With JS, a click opens a full-width panel under the card's row, with a caret
+  // pointing at the card; switching cards slides the caret and swaps the text.
+  function researchCards() {
+    var grid = document.querySelector(".research-areas");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("details.research-card"));
+    if (!cards.length) return;
+    var EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+    var active = null;
+
+    grid.classList.add("research-js");
+    var panel = document.createElement("div");
+    panel.className = "research-panel";
+    panel.id = "research-panel";
+    panel.setAttribute("role", "region");
+    panel.hidden = true;
+    panel.innerHTML =
+      '<div class="research-panel-box"><button type="button" class="research-close" aria-label="Close">&times;</button>' +
+      '<div class="research-panel-text"></div></div>';
+    var box = panel.querySelector(".research-panel-box");
+    var text = panel.querySelector(".research-panel-text");
+
+    function lastInRow(card) {
+      var top = card.offsetTop;
+      var last = card;
+      cards.forEach(function (c) {
+        if (c.offsetTop === top && c.compareDocumentPosition(last) & Node.DOCUMENT_POSITION_PRECEDING) last = c;
+      });
+      return last;
+    }
+
+    function placeCaret(card) {
+      var x = card.getBoundingClientRect().left + card.offsetWidth / 2 - grid.getBoundingClientRect().left;
+      box.style.setProperty("--caret-x", x + "px");
+    }
+
+    function setActive(card) {
+      cards.forEach(function (c) {
+        var on = c === card;
+        c.classList.toggle("is-active", on);
+        c.querySelector("summary").setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      active = card;
+    }
+
+    function open(card) {
+      var wasOpen = !panel.hidden;
+      var h0 = wasOpen ? panel.offsetHeight : 0;
+      var rowEnd = lastInRow(card);
+      var moving = wasOpen && rowEnd.nextElementSibling !== panel;
+      setActive(card);
+      text.innerHTML = card.querySelector(".research-detail").innerHTML;
+      panel.setAttribute("aria-label", card.querySelector(".research-title").textContent);
+      if (moving || !wasOpen) rowEnd.after(panel);
+      panel.hidden = false;
+      placeCaret(card);
+      if (reduceMotion || !panel.animate) return;
+      var h1 = panel.offsetHeight;
+      var from = moving ? 0 : h0;
+      panel.animate(
+        [
+          { height: from + "px", marginTop: from ? "0px" : "-1rem", opacity: from ? 1 : 0 },
+          { height: h1 + "px", marginTop: "0px", opacity: 1 },
+        ],
+        { duration: 420, easing: EASE }
+      );
+      text.animate(
+        [
+          { opacity: 0, transform: "translateY(6px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 320, delay: wasOpen ? 60 : 140, easing: "ease-out", fill: "backwards" }
+      );
+      var r = panel.getBoundingClientRect();
+      var bottom = r.top + h1;
+      if (bottom > window.innerHeight - 16) {
+        window.scrollBy({ top: Math.min(bottom - window.innerHeight + 32, card.getBoundingClientRect().top - 80), behavior: "smooth" });
+      }
+    }
+
+    function close() {
+      setActive(null);
+      if (reduceMotion || !panel.animate) {
+        panel.hidden = true;
+        return;
+      }
+      var anim = panel.animate(
+        [
+          { height: panel.offsetHeight + "px", marginTop: "0px", opacity: 1 },
+          { height: "0px", marginTop: "-1rem", opacity: 0 },
+        ],
+        { duration: 320, easing: EASE }
+      );
+      anim.onfinish = function () {
+        if (!active) panel.hidden = true;
+      };
+    }
+
+    cards.forEach(function (card) {
+      var summary = card.querySelector("summary");
+      summary.setAttribute("aria-controls", "research-panel");
+      summary.setAttribute("aria-expanded", "false");
+      summary.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (active === card) close();
+        else open(card);
+      });
+    });
+    panel.querySelector(".research-close").addEventListener("click", function () {
+      var card = active;
+      close();
+      if (card) card.querySelector("summary").focus();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && active) close();
+    });
+    window.addEventListener("resize", function () {
+      if (!active) return;
+      var rowEnd = lastInRow(active);
+      if (rowEnd.nextElementSibling !== panel) rowEnd.after(panel);
+      placeCaret(active);
+    });
+  }
+
 
   // The homepage banner is a looping video; hold it on its first frame for
   // visitors whose system asks for reduced motion.
@@ -249,6 +448,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "pub-chip";
+      b.setAttribute("data-filter", f.label);
       if (f.color) {
         var dot = document.createElement("span");
         dot.className = "chip-dot";

@@ -76,12 +76,12 @@ layout: default
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Preprints</a>
       </h2>
-      <div class="pub-compact">{% include selected_preprints.liquid %}</div>
+      {% include selected_preprints.liquid %}
 
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Books and Book Chapters</a>
       </h2>
-      <div class="pub-compact">{% include selected_monograph.liquid %}</div>
+      {% include selected_monograph.liquid %}
     {% endif %}
 
     <!-- Social -->

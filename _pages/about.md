@@ -35,31 +35,46 @@ Before graduate school, I was an AI Research Resident at VinAI Research (acquire
 <figure class="intro-figure">
   <video autoplay muted loop playsinline preload="auto" width="900" height="150"
          poster="{{ '/assets/intro-poster.webp' | relative_url }}"
-         aria-label="Animation of research topics generated with energy-based sliced Wasserstein distance">
+         aria-label="3D animation of dots moving between the phrases Computational Optimal Transport, Statistical Machine Learning, and Bayesian Statistics">
     <source src="{{ '/assets/intro.mp4' | relative_url }}" type="video/mp4">
   </video>
-  <figcaption>This animation is created with my proposed <a href="https://arxiv.org/pdf/2304.13586.pdf">energy-based sliced Wasserstein distance</a>.</figcaption>
+  <figcaption>This animation is created with my proposed <a href="https://arxiv.org/abs/2604.23944">sliced-regularized optimal transport (SROT)</a>.</figcaption>
 </figure>
 
 **Research:** My research focuses on both fundamental problems and applied problems in statistics, statistical machine learning, and deep learning.
 
 <div class="research-areas" markdown="0">
-  <a class="research-card" href="{{ '/research/#optimal-transport' | relative_url }}">
-    <span class="research-num">01</span>
-    <span class="research-title">Computational Optimal Transport</span>
-    <span class="research-summary">Scalable optimal transport through slicing: Monte Carlo methods, Radon transforms, and one-dimensional estimation, from theory to applications.</span>
-    <span class="research-more">Read more &rarr;</span>
-  </a>
-  <a class="research-card" href="{{ '/research/#statistical-machine-learning' | relative_url }}">
-    <span class="research-num">02</span>
-    <span class="research-title">Statistical Machine Learning</span>
-    <span class="research-summary">New inference problems, from density-density regression to repulsive mixtures, and optimal transport tools for generative and representation learning.</span>
-    <span class="research-more">Read more &rarr;</span>
-  </a>
-  <a class="research-card" href="{{ '/research/#geometric-and-biological-data' | relative_url }}">
-    <span class="research-num">03</span>
-    <span class="research-title">Geometric and Biological Data</span>
-    <span class="research-summary">Models for data where each observation is a cloud of points: 3D shapes and surfaces, single-cell, and other bioinformatic data.</span>
-    <span class="research-more">Read more &rarr;</span>
-  </a>
+  <details class="research-card" id="optimal-transport">
+    <summary>
+      <span class="research-num">01</span>
+      <span class="research-title">Computational Optimal Transport</span>
+      <span class="research-summary">Scalable optimal transport through slicing: Monte Carlo methods, Radon transforms, and one-dimensional estimation, from theory to applications.</span>
+      <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
+    </summary>
+    <div class="research-detail">
+      <p>My research makes <a href="https://en.wikipedia.org/wiki/Transportation_theory_(mathematics)">Optimal Transport</a> scalable for statistical inference (with low time complexity, space complexity, and sample complexity) through a random projection approach known as sliced optimal transport (SOT). My work focuses on three key sub-domains of SOT: Monte Carlo methods for slicing distributions, generalized and weighted Radon transform, and one-dimensional optimal transport estimation. In addition, I contribute to variational problems in SOT, such as the sliced Wasserstein barycenter, sliced Wasserstein kernels, and improving optimal transport using SOT. Finally, I broaden the applications of SOT across machine learning, statistics, and computer graphics and vision. I wrote a monograph on <a href="https://arxiv.org/pdf/2508.12519">SOT</a>, providing a synthesized introduction to the topic.</p>
+    </div>
+  </details>
+  <details class="research-card" id="statistical-machine-learning">
+    <summary>
+      <span class="research-num">02</span>
+      <span class="research-title">Statistical Machine Learning</span>
+      <span class="research-summary">New inference problems, from density-density regression to repulsive mixtures, and optimal transport tools for generative and representation learning.</span>
+      <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
+    </summary>
+    <div class="research-detail">
+      <p>I formulate new inference problems, such as Bayesian multivariate density-density regression, vertical consensus inference, distributional determinantal point process mixture models, and random partition summarization with a decision-theoretic approach. I also leverage OT and SOT to improve the scalability and accuracy of statistical estimation in machine learning applications, including generative modeling, representation learning, and domain adaptation.</p>
+    </div>
+  </details>
+  <details class="research-card" id="geometric-and-biological-data">
+    <summary>
+      <span class="research-num">03</span>
+      <span class="research-title">Geometric and Biological Data</span>
+      <span class="research-summary">Models for data where each observation is a cloud of points: 3D shapes and surfaces, single-cell, and other bioinformatic data.</span>
+      <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
+    </summary>
+    <div class="research-detail">
+      <p>Many modern datasets are collections of distributions: a 3D shape is a cloud of points in space, and a single-cell sample is a cloud of cells in gene-expression space. I develop scalable statistical models for such data. For geometric data, such as 3D point clouds and meshes, I develop models for deforming, reconstructing, and matching 3D shapes, enabling applications in medical imaging (e.g., cortical surface reconstruction) as well as computer graphics and vision. For biological data, I develop methods for clustering and comparing single-cell gene expression data and other biomedical data, such as patients' seizure diaries.</p>
+    </div>
+  </details>
 </div>
