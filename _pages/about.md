@@ -25,8 +25,8 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # social icons now sit in the contact line under the name
 ---
 
-I'm an Assistant Professor in the  [Department of Statistics](https://artsci.tamu.edu/statistics/index.html)  at [Texas A&M University](https://www.tamu.edu/index.html). I received my Ph.D. in Statistics from <a href="https://www.utexas.edu/" style="color: #bf5700;">University of Texas at Austin</a>. I graduated from  <a href="https://soict.hust.edu.vn/" style="color: #CD1628;">Hanoi University of Science and Technology</a> with a Computer Science Bachelor's degree.
-Before graduate school, I was an AI Research Resident at VinAI Research (acquired by <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program" style="color: #3253DC;"> Qualcomm AI Research</a>). During my PhD, I have also spent time working at <a href="https://www.amazon.science/" style="color: #FF9900;">Amazon</a>, <a href="https://www.tri.global/" style="color: #EB0A1E;">Toyota</a>, and  <a href="https://about.att.com/sites/labs" style="color: #009FDB;">AT&T</a>.
+I'm an Assistant Professor in the  [Department of Statistics](https://artsci.tamu.edu/statistics/index.html)  at <a href="https://www.tamu.edu/index.html"><img class="org-logo" src="{{ '/assets/logos/tamu.png' | relative_url }}" alt="" width="18" height="18">Texas A&amp;M University</a>. I received my Ph.D. in Statistics from <a href="https://www.utexas.edu/" style="color: #bf5700;"><img class="org-logo" src="{{ '/assets/logos/utexas.png' | relative_url }}" alt="" width="18" height="18">University of Texas at Austin</a>. I graduated from  <a href="https://soict.hust.edu.vn/" style="color: #CD1628;"><img class="org-logo" src="{{ '/assets/logos/hust.png' | relative_url }}" alt="" width="18" height="18">Hanoi University of Science and Technology</a> with a Computer Science Bachelor's degree.
+Before graduate school, I was an AI Research Resident at VinAI Research (acquired by <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program" style="color: #3253DC;"><img class="org-logo" src="{{ '/assets/logos/qualcomm.png' | relative_url }}" alt="" width="18" height="18">Qualcomm AI Research</a>). During my PhD, I have also spent time working at <a href="https://www.amazon.science/" style="color: #FF9900;"><img class="org-logo" src="{{ '/assets/logos/amazon.png' | relative_url }}" alt="" width="18" height="18">Amazon</a>, <a href="https://www.tri.global/" style="color: #EB0A1E;"><img class="org-logo org-logo-light" src="{{ '/assets/logos/toyota.png' | relative_url }}" alt="" width="18" height="18">Toyota</a>, and  <a href="https://about.att.com/sites/labs" style="color: #009FDB;"><img class="org-logo" src="{{ '/assets/logos/att.png' | relative_url }}" alt="" width="18" height="18">AT&amp;T</a>.
 
 <div class="recruit" markdown="1">
 **Prospective PhD students:** Please consider applying to [Statistics at Texas A&M University](https://artsci.tamu.edu/statistics/academics/graduate/statistics-doctoral-admissions.html). Admission decision is made by a graduate admissions committee.
@@ -49,7 +49,7 @@ My research focuses on both fundamental problems and applied problems in statist
   <details class="research-card" id="optimal-transport">
     <summary>
       <span class="research-num">01</span>
-      <span class="research-title">Computational Optimal Transport</span>
+      <span class="research-titlerow"><span class="research-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" focusable="false"><g class="ri-soft" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.2" stroke-linecap="round"><path d="M10 9 Q20 6 30 12"/><path d="M10 20 Q20 18 30 23"/><path d="M10 31 Q20 31 30 33"/></g><circle class="ri-gold" cx="31" cy="12" r="3.2"/><circle class="ri-gold" cx="31" cy="23" r="3.2"/><circle class="ri-gold" cx="31" cy="33" r="3.2"/><circle class="ri-move ri-m1" cx="9" cy="9" r="3.2" fill="currentColor"/><circle class="ri-move ri-m2" cx="9" cy="20" r="3.2" fill="currentColor"/><circle class="ri-move ri-m3" cx="9" cy="31" r="3.2" fill="currentColor"/></svg></span><span class="research-title">Computational Optimal Transport</span></span>
       <span class="research-summary">Scalable optimal transport through slicing: Monte Carlo methods, Radon transforms, and one-dimensional estimation, from theory to applications.</span>
       <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
     </summary>
@@ -60,7 +60,7 @@ My research focuses on both fundamental problems and applied problems in statist
   <details class="research-card" id="statistical-machine-learning">
     <summary>
       <span class="research-num">02</span>
-      <span class="research-title">Statistical Machine Learning</span>
+      <span class="research-titlerow"><span class="research-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" focusable="false"><path class="ri-soft" d="M4 32 H36" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/><path class="ri-draw" pathLength="1" d="M4 31.5 C9 31.5 9.5 9 14 9 C18.5 9 18 24 21 24 C24 24 24.5 15.5 28 15.5 C32 15.5 32 31.5 36 31.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><g class="ri-gold"><circle cx="11" cy="36" r="1.5"/><circle cx="13.5" cy="36" r="1.5"/><circle cx="15.5" cy="36" r="1.5"/><circle cx="17.5" cy="36" r="1.5"/><circle cx="25" cy="36" r="1.5"/><circle cx="28" cy="36" r="1.5"/><circle cx="30.5" cy="36" r="1.5"/></g></svg></span><span class="research-title">Statistical Machine Learning</span></span>
       <span class="research-summary">New inference problems, from density-density regression to repulsive mixtures, and optimal transport tools for generative and representation learning.</span>
       <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
     </summary>
@@ -71,7 +71,7 @@ My research focuses on both fundamental problems and applied problems in statist
   <details class="research-card" id="geometric-and-biological-data">
     <summary>
       <span class="research-num">03</span>
-      <span class="research-title">Geometric and Biological Data</span>
+      <span class="research-titlerow"><span class="research-icon" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 3.6"><circle cx="20" cy="20" r="15"/><ellipse class="ri-soft" cx="20" cy="20" rx="15" ry="5.5"/><ellipse class="ri-spin" cx="20" cy="20" rx="6" ry="15" vector-effect="non-scaling-stroke"/></g><g class="ri-gold"><circle cx="16.5" cy="17" r="1.8"/><circle cx="23" cy="15.5" r="1.8"/><circle cx="21.5" cy="24" r="1.8"/></g></svg></span><span class="research-title">Geometric and Biological Data</span></span>
       <span class="research-summary">Models for data where each observation is a cloud of points: 3D shapes and surfaces, single-cell, and other bioinformatic data.</span>
       <span class="research-more"><span class="more-closed">Read more &rarr;</span><span class="more-open">Show less</span></span>
     </summary>
