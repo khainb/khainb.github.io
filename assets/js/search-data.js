@@ -30,13 +30,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/students/";
           },
-        },{id: "nav-blog",
-          title: "Blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/Blog/index.html";
-          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
