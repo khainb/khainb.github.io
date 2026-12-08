@@ -20,6 +20,10 @@
     publicationFilters();
     calmBanner();
     researchCards();
+    themeCircle();
+    cardSpotlight();
+    scrollProgress();
+    newsPulse();
     analytics();
   });
 
@@ -220,6 +224,115 @@
   }
 
 
+  // Light/dark switch: the new theme grows as a circle from the toggle button.
+  // Needs View Transitions (Chrome, Edge, Safari 18+); elsewhere theme.js runs alone.
+  function themeCircle() {
+    var btn = document.getElementById("light-toggle");
+    if (!btn || reduceMotion || !document.startViewTransition) return;
+    var root = document.documentElement;
+    document.addEventListener(
+      "click",
+      function (e) {
+        if (!e.target.closest || !e.target.closest("#light-toggle")) return;
+        if (typeof toggleThemeSetting !== "function") return; // from theme.js
+        e.stopImmediatePropagation(); // theme.js's own listener would toggle a second time
+        var r = btn.getBoundingClientRect();
+        var x = r.left + r.width / 2;
+        var y = r.top + r.height / 2;
+        var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        root.classList.add("theme-vt");
+        var vt = document.startViewTransition(function () {
+          toggleThemeSetting();
+          root.classList.remove("transition"); // no color fade on top of the circle
+        });
+        vt.ready.then(function () {
+          root.animate(
+            { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },
+            { duration: 600, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        });
+        vt.finished.then(
+          function () { root.classList.remove("theme-vt"); },
+          function () { root.classList.remove("theme-vt"); }
+        );
+      },
+      true
+    );
+  }
+
+  // Research cards: a soft spotlight follows the mouse and the card tilts slightly
+  // toward it. Mouse/trackpad only.
+  function cardSpotlight() {
+    if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    document.querySelectorAll(".research-areas .research-card").forEach(function (card) {
+      var frame = 0;
+      var last;
+      card.addEventListener("pointermove", function (e) {
+        last = e;
+        if (frame) return;
+        frame = requestAnimationFrame(function () {
+          frame = 0;
+          var r = card.getBoundingClientRect();
+          var px = Math.min(1, Math.max(0, (last.clientX - r.left) / r.width));
+          var py = Math.min(1, Math.max(0, (last.clientY - r.top) / r.height));
+          card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          card.style.setProperty("--tilt-x", ((0.5 - py) * 5).toFixed(2) + "deg");
+          card.style.setProperty("--tilt-y", ((px - 0.5) * 5).toFixed(2) + "deg");
+          card.classList.add("is-tilting");
+        });
+      });
+      card.addEventListener("pointerleave", function () {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        card.classList.remove("is-tilting");
+      });
+    });
+  }
+
+  // A thin maroon-to-gold bar under the navbar shows how far down the page you are.
+  // Hidden on short pages.
+  function scrollProgress() {
+    var nav = document.getElementById("navbar");
+    if (!nav) return;
+    var bar = document.createElement("span");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    nav.appendChild(bar);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > window.innerHeight * 0.75 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+    function request() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    window.addEventListener("load", request);
+  }
+
+  // A pulsing gold dot before news from the last 60 days.
+  function newsPulse() {
+    var DAYS = 60;
+    var now = Date.now();
+    document.querySelectorAll(".news th").forEach(function (th) {
+      var t = Date.parse(th.textContent.trim());
+      if (isNaN(t) || now - t > DAYS * 864e5 || t - now > 864e5) return;
+      var dot = document.createElement("span");
+      dot.className = "news-new";
+      dot.title = "New";
+      dot.setAttribute("role", "img");
+      dot.setAttribute("aria-label", "New");
+      th.insertBefore(dot, th.firstChild);
+    });
+  }
+
   // The homepage banner is a looping video; hold it on its first frame for
   // visitors whose system asks for reduced motion.
   function calmBanner() {
@@ -399,6 +512,28 @@
     });
   }
 
+  // The numbers on the filter chips count up from 0 when the page opens.
+  function countUp(counters) {
+    if (reduceMotion) return;
+    var start = null;
+    counters.forEach(function (c) {
+      c[0].style.minWidth = String(c[1]).length + "ch"; // chip width stays put while counting
+      c[0].style.textAlign = "right";
+      c[0].textContent = "0";
+    });
+    function step(t) {
+      if (start === null) start = t;
+      var done = true;
+      counters.forEach(function (c, k) {
+        var p = Math.min(1, Math.max(0, (t - start - k * 40) / 900));
+        if (p < 1) done = false;
+        c[0].textContent = Math.round(c[1] * (1 - Math.pow(1 - p, 3)));
+      });
+      if (!done) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
   // Publications page: filter chips (All, every venue on the page, Preprints,
   // Awards). Works alongside the theme's text search: typing resets the chips,
   // and picking a chip clears the search.
@@ -444,6 +579,7 @@
       filters.push({ label: "Awards", color: "#e0b000", count: awards, test: hasAward });
     }
 
+    var counters = [];
     var buttons = filters.map(function (f, i) {
       var b = document.createElement("button");
       b.type = "button";
@@ -460,6 +596,7 @@
       count.className = "chip-count";
       count.textContent = f.count;
       b.appendChild(count);
+      counters.push([count, f.count]);
       b.addEventListener("click", function () {
         apply(i);
       });
@@ -474,7 +611,29 @@
       });
     }
 
+    // With View Transitions the papers glide to their new places: every paper and
+    // year heading gets a temporary name so the browser can match old and new.
     function apply(i) {
+      if (reduceMotion || !document.startViewTransition) return applyNow(i);
+      var root = document.documentElement;
+      var named = items.concat(Array.prototype.slice.call(document.querySelectorAll("h2.bibliography")));
+      named.forEach(function (el, k) {
+        el.style.viewTransitionName = "pub-" + k;
+      });
+      root.classList.add("filter-vt");
+      var vt = document.startViewTransition(function () {
+        applyNow(i);
+      });
+      var done = function () {
+        named.forEach(function (el) {
+          el.style.viewTransitionName = "";
+        });
+        root.classList.remove("filter-vt");
+      };
+      vt.finished.then(done, done);
+    }
+
+    function applyNow(i) {
       setActive(i);
       if (search) search.value = "";
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
@@ -497,6 +656,7 @@
     }
 
     setActive(location.hash ? -1 : 0);
+    countUp(counters);
     if (search) {
       search.addEventListener("input", function () {
         setActive(search.value ? -1 : 0);

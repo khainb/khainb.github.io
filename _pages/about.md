@@ -41,7 +41,9 @@ Before graduate school, I was an AI Research Resident at VinAI Research (acquire
   <figcaption>This animation is created with my proposed <a href="https://arxiv.org/abs/2604.23944">sliced-regularized optimal transport (SROT)</a>.</figcaption>
 </figure>
 
-**Research:** My research focuses on both fundamental problems and applied problems in statistics, statistical machine learning, and deep learning.
+## Research
+
+My research focuses on both fundamental problems and applied problems in statistics, statistical machine learning, and deep learning.
 
 <div class="research-areas" markdown="0">
   <details class="research-card" id="optimal-transport">

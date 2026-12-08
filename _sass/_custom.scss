@@ -78,9 +78,11 @@ body {
     color: var(--global-theme-color);
   }
 
-  // Section headings (News, Selected Publications, ...): bolder and smaller,
-  // with a short maroon + gold accent bar (Texas A&M + Vietnam).
-  > h2 {
+  // Section headings (Research, News, Selected Publications, ...): bolder and smaller,
+  // with a short maroon + gold accent bar (Texas A&M + Vietnam). Research is written
+  // in the page's markdown, so it sits one level down, inside .clearfix.
+  > h2,
+  > .clearfix > h2 {
     position: relative;
     font-size: 1.5rem;
     font-weight: 600;
@@ -1287,6 +1289,16 @@ html[data-theme="dark"] {
   }
 }
 
+/* ---------- Publications: paper text fills the row ---------- */
+// The theme gives the text 8 of 12 columns, leaving an empty strip on the right.
+// From the small breakpoint up, let it take all the space next to the thumbnail.
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 {
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+
 /* ---------- Organization links: readable text, official color underline ---------- */
 // Amazon orange and AT&T blue are too light for text on white (about 2:1 and 3:1),
 // so in light mode the text uses a deeper shade of the same hue and the official
@@ -1452,4 +1464,193 @@ input:focus-visible,
   border-radius: 50%;
   background-color: var(--global-theme-color);
   vertical-align: 0.32em;
+}
+
+/******************************************************************************
+ * More effects (assets/js/effects.js): page transitions, circular theme switch,
+ * animated publication filter, card spotlight + tilt, reading progress bar,
+ * "new" pulse on recent news. All motion is off under reduced motion.
+ ******************************************************************************/
+
+/* ---------- Page transitions between pages of the site ---------- */
+// Browsers that support cross-document View Transitions fade the old page out and
+// slide the new one in; the navbar stays still. Others simply load the page.
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  #navbar {
+    view-transition-name: site-nav;
+  }
+
+  ::view-transition-old(root) {
+    animation: 0.18s ease both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Circular light/dark switch ---------- */
+// The new theme grows as a circle from the toggle button (effects.js animates the
+// clip-path); the old page stays still underneath.
+
+html.theme-vt {
+  #navbar {
+    view-transition-name: none;
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  &::view-transition-new(root) {
+    z-index: 2;
+  }
+}
+
+/* ---------- Publication filter: papers glide to their new places ---------- */
+
+html.filter-vt {
+  &::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &::view-transition-old(*):only-child {
+    animation: 0.22s ease both pub-out;
+  }
+
+  &::view-transition-new(*):only-child {
+    animation: 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both pub-in;
+  }
+}
+
+@keyframes pub-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes pub-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* ---------- Research cards: soft spotlight that follows the mouse, slight tilt ---------- */
+
+.research-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(80, 0, 0, 0.1), transparent 70%);
+  transition: opacity 0.3s ease;
+}
+
+html[data-theme="dark"] .research-card::after {
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 180, 180, 0.13), transparent 70%);
+}
+
+.research-areas .research-card.is-tilting {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Reading progress bar under the navbar ---------- */
+
+#navbar .scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #500000, #8c1424 60%, #e0b000);
+  pointer-events: none;
+  will-change: transform;
+}
+
+html[data-theme="dark"] #navbar .scroll-progress {
+  background: linear-gradient(90deg, #e8b4b4, #e0b000);
+}
+
+/* ---------- "New" dot on news from the last 60 days ---------- */
+
+.news .news-new {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--accent-gold, #e0b000);
+  vertical-align: 0.12em;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: inherit;
+    animation: news-pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes news-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news .news-new::after {
+    animation: none;
+  }
+
+  .research-areas .research-card.is-tilting {
+    transform: none;
+  }
 }
