@@ -24,6 +24,7 @@
     cardSpotlight();
     scrollProgress();
     newsPulse();
+    sharpZoom();
     analytics();
   });
 
@@ -330,6 +331,52 @@
       dot.setAttribute("role", "img");
       dot.setAttribute("aria-label", "New");
       th.insertBefore(dot, th.firstChild);
+    });
+  }
+
+  // Clicking a paper thumbnail zooms it (medium-zoom, see assets/js/zoom.js). Give the
+  // zoom the sharpest copy the build made (up to 1400px wide, not the 480px thumbnail),
+  // and show the paper title under the zoomed figure.
+  function sharpZoom() {
+    var imgs = document.querySelectorAll(".publications img.preview[data-zoomable]");
+    if (!imgs.length) return;
+    var caption = null;
+    imgs.forEach(function (img) {
+      var source = img.closest("picture") && img.closest("picture").querySelector("source[srcset]");
+      var set = (source && source.getAttribute("srcset")) || img.getAttribute("srcset") || "";
+      var best = "";
+      var bestW = 0;
+      set.split(",").forEach(function (part) {
+        var bits = part.trim().split(/\s+/);
+        var w = parseInt(bits[1], 10);
+        if (bits[0] && w > bestW) {
+          bestW = w;
+          best = bits[0];
+        }
+      });
+      if (best) img.setAttribute("data-zoom-src", best);
+
+      img.addEventListener("medium-zoom:open", function () {
+        var li = img.closest("li");
+        var title = li && li.querySelector(".title");
+        if (!title) return;
+        caption = document.createElement("div");
+        caption.className = "zoom-caption";
+        caption.textContent = title.textContent.replace(/\s+/g, " ").trim();
+        document.body.appendChild(caption);
+        requestAnimationFrame(function () {
+          if (caption) caption.classList.add("is-shown");
+        });
+      });
+      img.addEventListener("medium-zoom:close", function () {
+        if (!caption) return;
+        var c = caption;
+        caption = null;
+        c.classList.remove("is-shown");
+        setTimeout(function () {
+          c.remove();
+        }, 300);
+      });
     });
   }
 

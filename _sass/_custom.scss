@@ -1654,3 +1654,94 @@ html[data-theme="dark"] #navbar .scroll-progress {
     transform: none;
   }
 }
+
+/* ---------- Zoomed paper figure: title underneath (effects.js) ---------- */
+
+.zoom-caption {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1100; // above medium-zoom's overlay
+  max-width: min(90vw, 760px);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: var(--global-theme-color);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+
+  &.is-shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+html[data-theme="dark"] .zoom-caption {
+  color: #1c1c1d;
+}
+
+/* ---------- 404 page: "404" in dots (assets/js/notfound.js) ---------- */
+
+.notfound {
+  text-align: center;
+
+  .notfound-canvas {
+    display: block;
+    margin: 0.5rem auto 1rem;
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+
+  .notfound-note {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
+  .notfound-hint {
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+
+  .notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .notfound-btn {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    &.is-primary,
+    &:hover {
+      background-color: var(--global-theme-color);
+      color: var(--global-bg-color);
+    }
+  }
+}
