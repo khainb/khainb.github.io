@@ -51,3 +51,49 @@ body.sticky-bottom-footer {
 *****************************************************************************/
 
 // TODO: redefine projects layout.
+
+/******************************************************************************
+ * Site customizations
+ ******************************************************************************/
+
+// Homepage news: keep the scrollable box clear of the next heading.
+.news {
+  margin-bottom: 2.5rem;
+
+  .table-responsive {
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
+// Phones: smaller centered photo, and let the footer scroll with the page.
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    float: none !important;
+    width: 60%;
+    margin: 0 auto 1.25rem;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  footer.fixed-bottom {
+    position: static;
+  }
+}
+
+// Students: a career path like "A => B" renders as two tags joined by an arrow.
+.students .student-item .role {
+  .student-statuses {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0;
+  }
+
+  .student-status-arrow {
+    margin-left: 0.5rem;
+    color: var(--global-text-color-light);
+  }
+}

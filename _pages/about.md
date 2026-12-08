@@ -29,7 +29,7 @@ Before graduate school, I was an AI Research Resident at VinAI Research (acquire
 
 **Prospective PhD students:** Please consider applying to [Statistics at Texas A&M University](https://artsci.tamu.edu/statistics/academics/graduate/statistics-doctoral-admissions.html). Admission decision is made by a graduate admissions committee.
 
-<img src="https://khainb.github.io/assets/intro.gif" alt="GIF description" style="width: 100%;  height: auto;">
+<img src="{{ '/assets/intro.webp' | relative_url }}" alt="Animation of research topics generated with energy-based sliced Wasserstein distance" width="900" height="150" style="width: 100%; height: auto;">
 
 
 *(This animation is created by using my proposed [energy-based sliced Wasserstein distance](https://arxiv.org/pdf/2304.13586.pdf).)*

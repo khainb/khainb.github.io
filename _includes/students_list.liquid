@@ -20,7 +20,13 @@
         <div class="role">
           {{ student.role }}{% if student.period %} &mdash; {{ student.period }}{% endif %}
           {% if student.status %}
-            <span class="student-status">{{ student.status }}</span>
+            {% assign steps = student.status | split: '=>' %}
+            <span class="student-statuses">
+              {% for step in steps %}
+                {% unless forloop.first %}<span class="student-status-arrow" aria-label="then">&rarr;</span>{% endunless %}
+                <span class="student-status">{{ step | strip }}</span>
+              {% endfor %}
+            </span>
           {% endif %}
         </div>
       </div>
@@ -45,7 +51,13 @@
         <div class="role">
           {{ student.role }}{% if student.period %} &mdash; {{ student.period }}{% endif %}
           {% if student.status %}
-            <span class="student-status">{{ student.status }}</span>
+            {% assign steps = student.status | split: '=>' %}
+            <span class="student-statuses">
+              {% for step in steps %}
+                {% unless forloop.first %}<span class="student-status-arrow" aria-label="then">&rarr;</span>{% endunless %}
+                <span class="student-status">{{ step | strip }}</span>
+              {% endfor %}
+            </span>
           {% endif %}
         </div>
       </div>

@@ -21,7 +21,7 @@ undergraduate:
     role: Undergraduate Student at HUST
     period: "2025-Now"
     status:  Qualcomm AI Resident
-    url: https://scholar.google.com/citations?user=BU32fZ4AAAAJ&hl=en
+    url: https://tmp0810.github.io/
 
   - name: Truong Nguyen
     role: Undergraduate Student at HUST
@@ -36,5 +36,5 @@ undergraduate:
   - name: Hai Nguyen
     role: Undergraduate Student at HUST
     period: "2024–2026"
-    status: Qualcomm AI Resident => Ph.D Student at Cornell
+    status: Qualcomm AI Resident => Ph.D. Student at Cornell
     url: https://scholar.google.com/citations?user=zIXsuREAAAAJ&hl=en

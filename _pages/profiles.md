@@ -4,11 +4,11 @@ layout: page
 permalink: /mentoring/
 title: Mentoring
 description: 
-nav: true
+nav: false
 nav_order: 7
 ---
 
-[Hai Nguyen](https://scholar.google.com/citations?user=zIXsuREAAAAJ&hl=en): DS&AI student at HUST, VinAI Research Resident.
+Current and former students are listed on the [Students](/students/) page.
 
 [comment]: <> (For now, this page is assumed to be a static description of your courses. You can convert it to a collection similar to `_projects/` so that you can have a dedicated page for each course.)
 
