@@ -167,10 +167,22 @@ body {
   .links .btn {
     border-radius: 999px;
     font-weight: 500;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.01em;
+    text-transform: none; // the theme uppercases buttons; icon + normal case reads faster
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
     border: 1px solid #d2d2d7;
     padding: 0.2rem 0.75rem;
     color: var(--global-text-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+    i {
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,
@@ -409,7 +421,8 @@ html[data-theme="dark"] .publications ol.bibliography li .abbr {
 .intro-figure {
   margin: 1.75rem 0 1.5rem;
 
-  img {
+  img,
+  video {
     display: block;
     width: 100%;
     height: auto;
@@ -458,22 +471,11 @@ body {
   padding-bottom: 0; // the theme reserves room for a footer pinned to the screen
 }
 
-.visitor-map {
-  display: flex;
-  justify-content: center;
-  margin: 3rem 0 2rem;
-
-  > div {
-    width: 350px;
-    max-width: 100%;
-  }
-}
-
 footer.fixed-bottom {
   position: static;
   background-color: transparent;
   border-top: 1px solid var(--global-divider-color);
-  margin-top: 1rem;
+  margin-top: 3rem; // breathing room above the footer
 
   .container {
     padding-top: 1.25rem;
@@ -992,4 +994,323 @@ html.transition *::after {
   #navbar .nav-marker {
     transition: opacity 0.2s ease;
   }
+}
+
+/******************************************************************************
+ * Layout and readability pass
+ ******************************************************************************/
+
+/* ---------- Research areas: three cards on the homepage ---------- */
+
+.research-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0.75rem;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.research-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.15rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color) !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 14px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  // The same maroon + gold mark as the section headings.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 1.15rem;
+    width: 30px;
+    height: 3px;
+    border-radius: 0 0 2px 2px;
+    background: linear-gradient(
+      90deg,
+      var(--global-theme-color) 0 22px,
+      transparent 22px 25px,
+      var(--accent-gold) 25px 30px
+    );
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(80, 0, 0, 0.25);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 10px 24px rgba(80, 0, 0, 0.1);
+
+    .research-more {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .research-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--global-theme-color);
+  }
+
+  .research-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--global-text-color);
+  }
+
+  .research-summary {
+    flex: 1;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--global-text-color-light);
+  }
+
+  .research-more {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+  }
+}
+
+html[data-theme="dark"] .research-card {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(232, 180, 180, 0.3);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Research page: comfortable line length ---------- */
+
+.research-page {
+  max-width: 44rem; // about 70 characters per line
+
+  h2 {
+    position: relative;
+    margin: 2.25rem 0 0.9rem;
+    padding-bottom: 0.45rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    scroll-margin-top: 5rem; // land below the fixed navbar
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 30px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(
+        90deg,
+        var(--global-theme-color) 0 22px,
+        transparent 22px 25px,
+        var(--accent-gold) 25px 30px
+      );
+    }
+
+    &:first-child {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+/* ---------- Homepage: preprints and books as compact rows ---------- */
+
+.pub-compact .publications ol.bibliography li {
+  margin-bottom: 0.6rem;
+
+  .abbr figure,
+  .abbr .preview {
+    display: none;
+  }
+}
+
+/* ---------- Organization links: readable text, official color underline ---------- */
+// Amazon orange and AT&T blue are too light for text on white (about 2:1 and 3:1),
+// so in light mode the text uses a deeper shade of the same hue and the official
+// color appears as the hover underline. Dark mode keeps the official colors.
+
+.post article p a[style*="color"] {
+  background-size: 0% 2px;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+html:not([data-theme="dark"]) .post article {
+  a[style*="#ff9900" i] {
+    color: #b05e00 !important; // Amazon, deeper
+    background-image: linear-gradient(#ff9900, #ff9900);
+  }
+
+  a[style*="#009fdb" i] {
+    color: #0072b2 !important; // AT&T, deeper
+    background-image: linear-gradient(#009fdb, #009fdb);
+  }
+}
+
+/* ---------- Visible keyboard focus ---------- */
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--global-theme-color) !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Bigger tap targets on phones ---------- */
+
+@media (max-width: 575.98px) {
+  .publications ol.bibliography li .links .btn {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  .pub-chip {
+    min-height: 36px;
+  }
+}
+
+/* ---------- Publications page: sticky year labels ---------- */
+// Replaces the theme's large faded year on the right.
+
+.publications h2.bibliography {
+  position: sticky;
+  top: 56px; // below the fixed navbar
+  z-index: 2;
+  margin: 2rem 0 1rem;
+  padding: 0.5rem 0 0.4rem;
+  border-top: none;
+  border-bottom: 1px solid var(--global-divider-color);
+  background-color: var(--global-bg-color);
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-theme-color);
+}
+
+/* ---------- Publications page: search box and filter chips ---------- */
+
+.bibsearch-form-input {
+  margin: 0.25rem 0 0;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: var(--global-theme-color);
+  }
+}
+
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0.25rem;
+}
+
+.pub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  .chip-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--chip-color, var(--global-theme-color));
+  }
+
+  .chip-count {
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-text-color-light);
+  }
+
+  &:hover {
+    border-color: var(--global-theme-color);
+  }
+
+  &.is-active {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+
+    .chip-count {
+      color: inherit;
+      opacity: 0.8;
+    }
+
+    .chip-dot {
+      box-shadow: 0 0 0 1.5px var(--global-bg-color);
+    }
+  }
+}
+
+.pub-legend {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
+}
+
+/* ---------- Students I advise, marked in author lists ---------- */
+
+.student-mark {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.22em;
+  border-radius: 50%;
+  background-color: var(--global-theme-color);
+  vertical-align: 0.32em;
 }

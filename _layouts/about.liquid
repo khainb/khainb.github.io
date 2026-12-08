@@ -65,31 +65,24 @@ layout: default
     {% endif %}
 
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Books and Book Chapters</a>
-      </h2>
-      {% include selected_monograph.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Preprints</a>
-      </h2>
-      {% include selected_preprints.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
+    <!-- Selected papers first; preprints and books follow as compact rows (no thumbnails) -->
     {% if page.selected_papers %}
       <h2>
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
         <a class="see-all" href="{{ '/publications/' | relative_url }}">All publications &rarr;</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
 
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Preprints</a>
+      </h2>
+      <div class="pub-compact">{% include selected_preprints.liquid %}</div>
+
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Books and Book Chapters</a>
+      </h2>
+      <div class="pub-compact">{% include selected_monograph.liquid %}</div>
+    {% endif %}
 
     <!-- Social -->
     {% if page.social %}

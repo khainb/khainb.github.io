@@ -17,7 +17,19 @@
     scrollReveal();
     smoothPanels();
     copyEmail();
+    publicationFilters();
+    calmBanner();
   });
+
+  // The homepage banner is a looping video; hold it on its first frame for
+  // visitors whose system asks for reduced motion.
+  function calmBanner() {
+    if (!reduceMotion) return;
+    document.querySelectorAll(".intro-figure video").forEach(function (v) {
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
 
   // Soft shadow under the navbar once the page is scrolled.
   function navbarShadow() {
@@ -185,6 +197,113 @@
           window.location.href = link.href; // clipboard blocked: open the mail app
         }
       );
+    });
+  }
+
+  // Publications page: filter chips (All, every venue on the page, Preprints,
+  // Awards). Works alongside the theme's text search: typing resets the chips,
+  // and picking a chip clears the search.
+  function publicationFilters() {
+    var bar = document.querySelector(".pub-filters");
+    if (!bar) return;
+    var search = document.getElementById("bibsearch");
+    var items = Array.prototype.slice.call(document.querySelectorAll(".publications ol.bibliography > li"));
+    if (!items.length) return;
+
+    function venueOf(li) {
+      var v = li.querySelector(".venue-name");
+      return v ? v.textContent.trim() : "";
+    }
+    function hasAward(li) {
+      return !!li.querySelector(".abbr .award");
+    }
+
+    var counts = {};
+    var colors = {};
+    items.forEach(function (li) {
+      var v = venueOf(li);
+      if (!v) return;
+      counts[v] = (counts[v] || 0) + 1;
+      if (!colors[v]) {
+        var badge = li.querySelector("abbr.venue-badge");
+        colors[v] = badge ? badge.style.getPropertyValue("--venue").trim() : "";
+      }
+    });
+
+    var filters = [{ label: "All", count: items.length, test: function () { return true; } }];
+    Object.keys(counts)
+      .filter(function (v) { return v !== "Preprint"; })
+      .sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); })
+      .forEach(function (v) {
+        filters.push({ label: v, color: colors[v], count: counts[v], test: function (li) { return venueOf(li) === v; } });
+      });
+    if (counts.Preprint) {
+      filters.push({ label: "Preprints", color: colors.Preprint, count: counts.Preprint, test: function (li) { return venueOf(li) === "Preprint"; } });
+    }
+    var awards = items.filter(hasAward).length;
+    if (awards) {
+      filters.push({ label: "Awards", color: "#e0b000", count: awards, test: hasAward });
+    }
+
+    var buttons = filters.map(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pub-chip";
+      if (f.color) {
+        var dot = document.createElement("span");
+        dot.className = "chip-dot";
+        dot.style.setProperty("--chip-color", f.color);
+        b.appendChild(dot);
+      }
+      b.appendChild(document.createTextNode(f.label));
+      var count = document.createElement("span");
+      count.className = "chip-count";
+      count.textContent = f.count;
+      b.appendChild(count);
+      b.addEventListener("click", function () {
+        apply(i);
+      });
+      bar.appendChild(b);
+      return b;
+    });
+
+    function setActive(i) {
+      buttons.forEach(function (b, j) {
+        b.classList.toggle("is-active", j === i);
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+    }
+
+    function apply(i) {
+      setActive(i);
+      if (search) search.value = "";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      if (window.CSS && CSS.highlights) CSS.highlights.clear();
+      document.querySelectorAll(".bibliography, .unloaded").forEach(function (el) {
+        el.classList.remove("unloaded");
+      });
+      items.forEach(function (li) {
+        li.classList.toggle("unloaded", !filters[i].test(li));
+      });
+      // Hide a year when none of its papers are left.
+      document.querySelectorAll("h2.bibliography").forEach(function (h) {
+        var ol = h.nextElementSibling;
+        while (ol && ol.tagName !== "OL" && ol.tagName !== "H2") ol = ol.nextElementSibling;
+        if (!ol || ol.tagName !== "OL") return;
+        var empty = !ol.querySelector(":scope > li:not(.unloaded)");
+        h.classList.toggle("unloaded", empty);
+        ol.classList.toggle("unloaded", empty);
+      });
+    }
+
+    setActive(location.hash ? -1 : 0);
+    if (search) {
+      search.addEventListener("input", function () {
+        setActive(search.value ? -1 : 0);
+      });
+    }
+    window.addEventListener("hashchange", function () {
+      setActive(location.hash ? -1 : 0);
     });
   }
 })();

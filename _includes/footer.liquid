@@ -1,10 +1,4 @@
 {% if site.footer_fixed %}
-<!-- Visitor map, sized to the widget (it used to sit in a full-screen-tall box) -->
-<div class="visitor-map">
-  <div>
-   <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=EdCf5V9Z1k-aWcCxrMSqXXZ83anD3bmSUBWfw5dFtf0&cl=ffffff&w=a"></script>
-  </div>
-</div>
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
       <div class="footer-main">
@@ -13,7 +7,9 @@
         {{ site.middle_name }}
         {{ site.last_name }} &middot; College Station, Texas
       </div>
-      <div class="footer-credit">{{ site.footer_text }}</div>
+      <div class="footer-credit">
+        Last updated {{ site.time | date: '%B %Y' }} &middot; {{ site.footer_text }}
+      </div>
       {% if site.impressum_path %}
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
