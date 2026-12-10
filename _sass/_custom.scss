@@ -1891,3 +1891,16 @@ html[data-theme="dark"] .research-card:hover .research-icon {
     }
   }
 }
+
+// Visitor map (MapMyVisitors) at the bottom of the home page
+.visitor-map {
+  max-width: 300px;
+  margin: 3rem auto 1rem;
+  text-align: center;
+
+  img,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
