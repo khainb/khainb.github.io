@@ -5,12 +5,14 @@
 
 phd:
   - name: Seokchan Oh
+    photo: seokchan-oh.jpg
     email: soh24@tamu.edu
     role: Ph.D. Student at TAMU
     period: "2026-Now"
     url: https://artsci.tamu.edu/statistics/contact/profiles/seokchan-oh.html
 
   - name: Leonardo Damian Cazares Trejo
+    photo: leonardo-trejo.jpg
     email: leonardocazares@tamu.edu
     role: Ph.D. Student at TAMU
     period: "2026-Now"
@@ -18,6 +20,7 @@ phd:
 
 undergraduate:
   - name: Minh-Phuc Truong
+    photo: minh-phuc-truong.jpg
     role: Undergraduate Student at HUST
     period: "2025-Now"
     status:  Qualcomm AI Resident
@@ -34,6 +37,7 @@ undergraduate:
     status:  Qualcomm AI Resident
 
   - name: Hai Nguyen
+    photo: hai-nguyen.jpg
     role: Undergraduate Student at HUST
     period: "2024–2026"
     status: Qualcomm AI Resident => Ph.D. Student at Cornell

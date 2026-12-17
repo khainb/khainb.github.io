@@ -1449,9 +1449,28 @@ input:focus-visible,
 }
 
 .pub-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
   color: var(--global-text-color-light);
+
+  .student-mark {
+    margin-left: 0;
+  }
+
+  .legend-star {
+    top: 0;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+}
+
+// On the homepage the key sits right under the "Selected Publications" heading.
+.post article .pub-legend-home {
+  margin: -0.4rem 0 0.9rem;
 }
 
 /* ---------- Students I advise, marked in author lists ---------- */
