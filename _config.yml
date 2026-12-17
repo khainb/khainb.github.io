@@ -155,8 +155,8 @@ collections:
 
 announcements:
   enabled: true
-  scrollable: false # show the latest news in full; "All news" links to the rest
-  limit: 5 # how many news items the homepage shows
+  scrollable: true # the homepage news box scrolls; "All news" links to the rest
+  limit: 20 # how many news items the homepage box holds (about 5 show at a time)
 
 latest_posts:
   enabled: false

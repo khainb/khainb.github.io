@@ -1904,3 +1904,34 @@ html[data-theme="dark"] .research-card:hover .research-icon {
     height: auto;
   }
 }
+
+/* ---------- Homepage news box: scrolls, with a thin maroon scrollbar ---------- */
+
+.news .news-scroll {
+  max-height: 14rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 0, 0, 0.45) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: rgba(80, 0, 0, 0.45);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+html[data-theme="dark"] .news .news-scroll {
+  scrollbar-color: rgba(232, 180, 180, 0.45) transparent;
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(232, 180, 180, 0.45);
+  }
+}
