@@ -150,7 +150,7 @@ collections:
     output: true
     permalink: /:collection/:title/
   projects:
-    output: true
+    output: false # the theme's 9 demo projects; set to true once you add real projects
     permalink: /:collection/:title/
 
 announcements:
@@ -198,6 +198,7 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/blog.md # empty blog page (no posts)
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -230,6 +231,10 @@ plugins:
 defaults:
   - scope:
       path: "assets"
+    values:
+      sitemap: false
+  - scope:
+      type: news # one-line news items: shown on the homepage and /news/, kept out of the sitemap
     values:
       sitemap: false
 
