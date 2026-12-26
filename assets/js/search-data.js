@@ -139,7 +139,7 @@ ninja.data = [{
           section: "News",},{id: "news-1-paper-sliced-orlicz-wasserstein-is-accepted-at-iclr-2027",
           title: '1 paper Sliced Orlicz-Wasserstein is accepted at ICLR 2027.',
           description: "",
-          section: "News",},{id: "news-i-released-pst-python-sliced-transport-a-python-library-for-sliced-optimal-transport-website-code",
+          section: "News",},{id: "news-i-released-pst-python-sliced-transport-a-python-library-for-sliced-optimal-transport-website-code-pypi",
           title: 'I released PST: Python Sliced Transport, a Python library for sliced optimal transport...',
           description: "",
           section: "News",},{id: "projects-project-1",
