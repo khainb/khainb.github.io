@@ -80,3 +80,22 @@ My research focuses on both fundamental problems and applied problems in statist
     </div>
   </details>
 </div>
+
+## Software
+
+<div class="software-list" markdown="0">
+  <div class="software-card">
+    <a class="software-logo" href="{{ '/python-sliced-transport/' | relative_url }}" aria-hidden="true" tabindex="-1">
+      <img class="software-logo-light" src="{{ '/assets/software/pst-icon.svg' | relative_url }}" alt="" width="64" height="64">
+      <img class="software-logo-dark" src="{{ '/assets/software/pst-icon-dark.svg' | relative_url }}" alt="" width="64" height="64">
+    </a>
+    <div class="software-body">
+      <h3 class="software-name"><a href="{{ '/python-sliced-transport/' | relative_url }}">PST: Python Sliced Transport</a></h3>
+      <p class="software-desc">A Python library for sliced optimal transport and exact one-dimensional optimal transport, with NumPy, PyTorch and JAX on CPU and GPU. It provides distances, transport plans, barycenters, kernels and streaming versions.</p>
+      <p class="software-links">
+        <a class="software-link" href="{{ '/python-sliced-transport/' | relative_url }}"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</a>
+        <a class="software-link" href="https://github.com/khainb/python-sliced-transport"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+      </p>
+    </div>
+  </div>
+</div>
