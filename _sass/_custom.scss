@@ -2028,6 +2028,73 @@ html[data-theme="dark"] .news .news-scroll {
     color: var(--global-text-color-light);
   }
 
+  .software-install {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0.6rem;
+  }
+
+  .software-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    background: rgba(80, 0, 0, 0.04);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: 0.82rem;
+      color: var(--global-text-color);
+    }
+
+    .software-prompt {
+      color: var(--global-text-color-light);
+      user-select: none;
+    }
+
+    i {
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
+
+    &:hover {
+      border-color: var(--global-theme-color);
+
+      i {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .copied-tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translate(-50%, 4px);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--global-bg-color);
+    background: var(--global-theme-color);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+
+    &.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
   .software-links {
     display: flex;
     flex-wrap: wrap;
@@ -2073,6 +2140,10 @@ html[data-theme="dark"] .news .news-scroll {
 }
 
 html[data-theme="dark"] .software-card {
+  .software-copy {
+    background: rgba(232, 180, 180, 0.08);
+  }
+
   .software-logo-light {
     display: none;
   }

@@ -17,6 +17,7 @@
     scrollReveal();
     smoothPanels();
     copyEmail();
+    copyInstall();
     publicationFilters();
     calmBanner();
     researchCards();
@@ -556,6 +557,33 @@
           window.location.href = link.href; // clipboard blocked: open the mail app
         }
       );
+    });
+  }
+
+  // Software card: clicking the install command copies it.
+  function copyInstall() {
+    if (!navigator.clipboard) return;
+    document.querySelectorAll(".software-copy").forEach(function (btn) {
+      var tip = btn.parentNode.querySelector(".copied-tip");
+      var timer;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
+          if (!tip) return;
+          tip.textContent = "Copied ✓";
+          tip.classList.add("is-shown");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            tip.classList.remove("is-shown");
+          }, 1600);
+        }, function () {
+          // clipboard blocked: select the command so it can be copied by hand
+          var range = document.createRange();
+          range.selectNodeContents(btn.querySelector("code"));
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        });
+      });
     });
   }
 
