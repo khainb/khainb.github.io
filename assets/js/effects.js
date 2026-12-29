@@ -18,6 +18,7 @@
     smoothPanels();
     copyEmail();
     copyInstall();
+    softwareVideo();
     publicationFilters();
     calmBanner();
     researchCards();
@@ -584,6 +585,49 @@
           sel.addRange(range);
         });
       });
+    });
+  }
+
+  // Software video: plays while it is on screen, and stays paused once the
+  // visitor pauses it. With reduced motion it waits for the play button.
+  // The controls cover much of a small video, so they show on hover, tap or focus.
+  function softwareVideo() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll(".software-video video").forEach(function (v) {
+      var visible = false;
+      var stopped = false;
+      v.controls = false;
+      v.tabIndex = 0;
+      ["pointerenter", "focus"].forEach(function (type) {
+        v.addEventListener(type, function () {
+          v.controls = true;
+        });
+      });
+      v.addEventListener("pointerleave", function (event) {
+        if (event.pointerType === "mouse" && !v.paused) v.controls = false;
+      });
+      v.addEventListener("pause", function () {
+        if (visible) stopped = true;
+      });
+      v.addEventListener("play", function () {
+        stopped = false;
+      });
+      new IntersectionObserver(
+        function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          if (!visible) {
+            v.pause();
+          } else if (!stopped) {
+            var started = v.play();
+            if (started) {
+              started.catch(function () {
+                v.controls = visible; // autoplay blocked: show the play button
+              });
+            }
+          }
+        },
+        { threshold: 0.4 }
+      ).observe(v);
     });
   }
 

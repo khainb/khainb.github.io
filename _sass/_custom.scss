@@ -2129,12 +2129,52 @@ html[data-theme="dark"] .news .news-scroll {
     }
   }
 
+  // The video stands next to the text, and below it on small screens.
+  .software-video {
+    flex: 0 0 280px;
+    margin: 0;
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 8px;
+      background: #fff;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    flex-wrap: wrap;
+
+    .software-body {
+      flex: 1 1 0;
+    }
+
+    .software-video {
+      flex: 1 1 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+
   @media (max-width: 575.98px) {
     gap: 0.85rem;
 
     .software-logo img {
       width: 48px;
       height: 48px;
+    }
+
+    .software-copy {
+      gap: 0.4rem;
+      padding: 0.3rem 0.5rem;
+
+      code {
+        font-size: 0.7rem;
+        white-space: nowrap;
+      }
     }
   }
 }

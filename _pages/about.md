@@ -92,6 +92,7 @@ My research focuses on both fundamental problems and applied problems in statist
     <div class="software-body">
       <h3 class="software-name"><a href="https://sliced-transport.github.io/python-sliced-transport/">PST: Python Sliced Transport</a></h3>
       <p class="software-desc">A Python library for sliced optimal transport and exact one-dimensional optimal transport, with NumPy, PyTorch and JAX on CPU and GPU. It provides distances, transport plans, barycenters, kernels and streaming versions.</p>
+      <p class="software-desc">In PST, a sliced method consists of four steps: project, solve, evaluate, and reduce. You can change one step and keep the others.</p>
       <p class="software-install"><button type="button" class="software-copy" data-copy="pip install sliced-transport" title="Click to copy"><code><span class="software-prompt" aria-hidden="true">$</span> pip install sliced-transport</code><i class="fa-regular fa-copy" aria-hidden="true"></i></button><span class="copied-tip" role="status"></span></p>
       <p class="software-links">
         <a class="software-link" href="https://sliced-transport.github.io/python-sliced-transport/"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</a>
@@ -99,5 +100,12 @@ My research focuses on both fundamental problems and applied problems in statist
         <a class="software-link" href="https://pypi.org/project/sliced-transport/"><i class="fa-brands fa-python" aria-hidden="true"></i> PyPI</a>
       </p>
     </div>
+    <figure class="software-video">
+      <video controls muted loop playsinline preload="none" width="720" height="720"
+             poster="{{ '/assets/software/pst-video-poster.webp' | relative_url }}"
+             aria-label="Video of PST without sound: a 3D bunny turns into an armadillo, a daytime photo takes the colors of a sunset, lines match two discrete measures, a simulated crescent is fitted to an observed one, and points are projected on lines and matched in sorted order">
+        <source src="{{ '/assets/software/pst-video.mp4' | relative_url }}" type="video/mp4">
+      </video>
+    </figure>
   </div>
 </div>
