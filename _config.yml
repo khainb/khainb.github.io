@@ -8,7 +8,7 @@ middle_name:
 last_name: Nguyen
 contact_note: >
 description: >- # the ">-" symbol means to ignore newlines until "footer_text:"
-  Khai Nguyen, Assistant Professor of Statistics at Texas A&M University. Research on computational and sliced optimal transport, statistical machine learning, and geometric and biological data.
+  Khai Nguyen, Assistant Professor at Texas A&M University. Research on computational and sliced optimal transport, statistical machine learning, and geometric and biological data.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -155,8 +155,8 @@ collections:
 
 announcements:
   enabled: true
-  scrollable: true # the homepage news box scrolls; "All news" links to the rest
-  limit: 20 # how many news items the homepage box holds (about 5 show at a time)
+  scrollable: false # true puts the homepage news in a box that scrolls
+  limit: 5 # how many news items the homepage shows; "All news" links to the rest
 
 latest_posts:
   enabled: false

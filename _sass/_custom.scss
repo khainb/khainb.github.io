@@ -82,7 +82,8 @@ body {
   // with a short maroon + gold accent bar (Texas A&M + Vietnam). Research is written
   // in the page's markdown, so it sits one level down, inside .clearfix.
   > h2,
-  > .clearfix > h2 {
+  > .clearfix > h2,
+  > .cv .cv-heading {
     position: relative;
     font-size: 1.5rem;
     font-weight: 600;
@@ -164,6 +165,12 @@ body {
 
   .honor {
     font-weight: 600;
+  }
+
+  // Posters and talks: quieter than awards.
+  .honor-talk {
+    font-weight: 400;
+    color: var(--global-text-color-light);
   }
 
   .links .btn {
@@ -684,28 +691,6 @@ html[data-theme="dark"] .students .student-avatar {
 
   td a.news-title {
     font-weight: 600;
-  }
-}
-
-/* ---------- Organization colors in the bio, lightened for dark mode ---------- */
-// Light mode keeps the official colors set in _pages/about.md; on the dark
-// background a few of them are too dim, so use lighter tints of the same hue.
-
-html[data-theme="dark"] .post article {
-  a[style*="#bf5700" i] {
-    color: #d96300 !important; // UT Austin burnt orange
-  }
-
-  a[style*="#cd1628" i] {
-    color: #eb4959 !important; // HUST red
-  }
-
-  a[style*="#3253dc" i] {
-    color: #667fe5 !important; // Qualcomm blue
-  }
-
-  a[style*="#eb0a1e" i] {
-    color: #f63748 !important; // Toyota red
   }
 }
 
@@ -1299,12 +1284,14 @@ html[data-theme="dark"] {
   }
 }
 
-/* ---------- Organization links: readable text, official color underline ---------- */
-// Amazon orange and AT&T blue are too light for text on white (about 2:1 and 3:1),
-// so in light mode the text uses a deeper shade of the same hue and the official
-// color appears as the hover underline. Dark mode keeps the official colors.
+/* ---------- Organization links in the bio: brand colors that stay readable ---------- */
+// Every color has a contrast of at least 4.5:1 with the page. Amazon and AT&T are too
+// light for text on white, so light mode uses a deeper shade and the official color
+// appears as the hover underline. Classes, not a[style*="..."]: PurgeCSS removes those.
 
-.post article p a[style*="color"] {
+.post article a.org-link {
+  color: var(--org) !important;
+  background-image: linear-gradient(var(--org-line, currentColor), var(--org-line, currentColor));
   background-size: 0% 2px;
 
   &:hover,
@@ -1313,15 +1300,59 @@ html[data-theme="dark"] {
   }
 }
 
-html:not([data-theme="dark"]) .post article {
-  a[style*="#ff9900" i] {
-    color: #b05e00 !important; // Amazon, deeper
-    background-image: linear-gradient(#ff9900, #ff9900);
+.org-short {
+  white-space: nowrap; // keeps a short name on the same line as its logo
+}
+
+.org-utexas {
+  --org: #bf5700;
+}
+
+.org-hust {
+  --org: #cd1628;
+}
+
+.org-qualcomm {
+  --org: #3253dc;
+}
+
+.org-amazon {
+  --org: #b05e00;
+  --org-line: #ff9900;
+}
+
+.org-toyota {
+  --org: #eb0a1e;
+}
+
+.org-att {
+  --org: #0072b2;
+  --org-line: #009fdb;
+}
+
+html[data-theme="dark"] {
+  .org-utexas {
+    --org: #d96300;
   }
 
-  a[style*="#009fdb" i] {
-    color: #0072b2 !important; // AT&T, deeper
-    background-image: linear-gradient(#009fdb, #009fdb);
+  .org-hust {
+    --org: #eb4959;
+  }
+
+  .org-qualcomm {
+    --org: #667fe5;
+  }
+
+  .org-amazon {
+    --org: #ff9900;
+  }
+
+  .org-toyota {
+    --org: #f63748;
+  }
+
+  .org-att {
+    --org: #009fdb;
   }
 }
 
@@ -1342,9 +1373,14 @@ input:focus-visible,
 @media (max-width: 575.98px) {
   .publications ol.bibliography li .links .btn {
     min-height: 40px;
-    padding: 0.45rem 0.95rem;
+    padding: 0.45rem 0.85rem;
     margin-bottom: 0.4rem;
     font-size: 0.82rem;
+
+    // Words only, so the buttons of a paper fit on one line beside its figure.
+    i {
+      display: none;
+    }
   }
 
   .pub-chip {
@@ -1386,6 +1422,16 @@ input:focus-visible,
 
   &:focus {
     border-color: var(--global-theme-color);
+  }
+}
+
+.bibsearch-status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+
+  &:not(:empty) {
+    margin-top: 0.6rem;
   }
 }
 
@@ -1912,19 +1958,12 @@ html[data-theme="dark"] .research-card:hover .research-icon {
 }
 
 // Visitor map (MapMyVisitors) at the bottom of the home page
+// The map only counts visits; it is not shown.
 .visitor-map {
-  max-width: 300px;
-  margin: 3rem auto 1rem;
-  text-align: center;
-
-  img,
-  canvas {
-    max-width: 100%;
-    height: auto;
-  }
+  display: none;
 }
 
-/* ---------- Homepage news box: scrolls, with a thin maroon scrollbar ---------- */
+/* ---------- Homepage news box, when announcements.scrollable is true in _config.yml ---------- */
 
 .news .news-scroll {
   max-height: 14rem;
@@ -2195,4 +2234,246 @@ html[data-theme="dark"] .software-card {
   .software-link {
     border-color: rgba(255, 255, 255, 0.2);
   }
+}
+
+/* ---------- Publications on phones: small figure on the left, text on the right ---------- */
+// The text column's children join the grid directly, so an opened abstract can use the
+// full width below the figure.
+
+@media (max-width: 575.98px) {
+  .publications ol.bibliography > li > .row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 0.85rem;
+    margin: 0;
+
+    > .abbr {
+      grid-column: 1;
+      grid-row: 1 / 7;
+      max-width: none;
+      padding: 0;
+
+      .venue-badge {
+        font-size: 0.68rem;
+        letter-spacing: 0;
+      }
+
+      .venue-badge .venue-name,
+      .venue-badge .venue-year {
+        padding-right: 0.32rem;
+        padding-left: 0.32rem;
+      }
+    }
+
+    > .col-sm-8 {
+      display: contents;
+
+      > * {
+        grid-column: 2;
+        min-width: 0;
+      }
+
+      > .title {
+        grid-row: 1;
+      }
+
+      > .author {
+        grid-row: 2;
+      }
+
+      > .periodical {
+        grid-row: 3;
+      }
+
+      > .periodical + .periodical {
+        grid-row: 4;
+      }
+
+      > .honor {
+        grid-row: 5;
+      }
+
+      > .links {
+        grid-row: 6;
+      }
+
+      > .hidden {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+/* ---------- Navbar: the shortcut is a keyboard hint, so phones show a word instead ---------- */
+
+#search-toggle .search-word {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  #search-toggle .search-key {
+    display: none;
+  }
+
+  #search-toggle .search-word {
+    display: inline;
+  }
+}
+
+/* ---------- Theme button: sun in light mode, moon in dark mode ---------- */
+// Also for visitors who have not clicked it yet and follow their system's theme.
+
+html[data-theme-setting="system"][data-theme="light"],
+html[data-theme-setting="system"][data-theme="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+}
+
+html[data-theme-setting="system"][data-theme="light"] #light-toggle-light,
+html[data-theme-setting="system"][data-theme="dark"] #light-toggle-dark {
+  display: block;
+  padding-top: 12px;
+  padding-left: 10px;
+}
+
+/* ---------- CV page ---------- */
+
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+
+  .post-title {
+    margin-bottom: 0;
+  }
+}
+
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--global-theme-color);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+    text-decoration: none;
+  }
+}
+
+.cv-intro {
+  margin: 0.75rem 0 0;
+}
+
+.cv {
+  font-weight: 400;
+}
+
+.cv .cv-section:first-child .cv-heading {
+  margin-top: 1.75rem;
+}
+
+.cv .cv-heading {
+  scroll-margin-top: 80px; // clear of the fixed navbar when the side menu jumps here
+}
+
+.cv-info {
+  th,
+  td {
+    padding: 0.3rem 0;
+    font-weight: 400;
+    vertical-align: top;
+  }
+
+  th {
+    padding-right: 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.cv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .cv-item {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.cv-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.cv-item-title {
+  font-weight: 600;
+}
+
+// Same pill as the terms on the Teaching page.
+.cv-term {
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--global-text-color-light);
+}
+
+.cv-place {
+  color: var(--global-text-color-light);
+}
+
+.cv-details {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+// Awards: the year on the left, its awards on the right.
+.cv-item-year {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+
+  .cv-year {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--global-theme-color);
+  }
+
+  .cv-details {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.cv-list-plain u {
+  font-weight: 600;
+  text-decoration: none;
 }

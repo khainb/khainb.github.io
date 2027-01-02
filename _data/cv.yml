@@ -4,7 +4,7 @@
     - name: Full Name
       value: Khai Nguyen (Nguyễn Bá Khải)
     - name: Position
-      value: Assistant Professor of Statistics, Texas A&M University
+      value: Assistant Professor, Texas A&M University
     - name: Email
       value: <a href="mailto:kbn397@tamu.edu">kbn397@tamu.edu</a>
     - name: Office
@@ -30,16 +30,16 @@
   type: time_table
   contents:
     - title: Ph.D. in Statistics
-      institution: University of Texas, Austin, USA
+      institution: The University of Texas at Austin, USA
       year: 2021-2026
       description:
         - Dissertation "Sliced Optimal Transport in Bayesian Statistics"
         - Advised by Professor <a href="https://nhatptnk8912.github.io/">Nhat Ho</a> and Professor  <a href="https://www.ma.utexas.edu/component/cobalt/item/15-mathematics/364-mueller-peter?Itemid=1259">Peter Müller</a>
-    - title: B.Sc in Computer Science
-      institution: Hanoi Univeristy of Science and Technology, Hanoi, Vietnam
+    - title: B.Sc. in Computer Science
+      institution: Hanoi University of Science and Technology, Hanoi, Vietnam
       year: 2015-2020
       description:
-        - Excellence Degree (Top 1%) (5 years program)
+        - Excellent Degree (top 1%), 5-year program
         - Thesis "Distributional Sliced Wasserstein and Applications to Generative Modeling"
 
 - title: Industrial Experience
@@ -102,4 +102,4 @@
   contents:
     - <u>Conference Area Chair:</u> ICLR (2027), AISTATS (2027), ICML (2027).
     - <u>Journal Reviewer:</u> Journal of Computational and Graphical Statistics (JCGS), Bayesian Analysis, Statistical Science, Journal of Machine Learning Research (JMLR), Computational Statistics & Data Analysis (CSDA), IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), Transactions on Machine Learning Research  (TMLR), Statistics and Computing, IEEE Transactions on Information Theory, Machine Learning Journal.
-    - <u>Conference Reviewer/ Program Committee:</u> NeurIPS (2021-2025), ICML (2021-2026), ICLR (2022-2026), AISTATS (2022-2026), AAAI (2023-2026), CVPR (2023-2025), ICCV (2023), ECCV (2024), ICASSP (2024-2025), COLM (2024), WACV (2026).
+    - <u>Conference Reviewer / Program Committee:</u> NeurIPS (2021-2025), ICML (2021-2026), ICLR (2022-2026), AISTATS (2022-2026), AAAI (2023-2026), CVPR (2023-2026), ICCV (2023), ECCV (2024), ICASSP (2024-2025), COLM (2024-2025), WACV (2026).

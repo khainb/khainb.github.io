@@ -1,5 +1,5 @@
 {% comment %}
-  Students page. Data: _data/students.yml (phd, undergraduate).
+  Students page. Data: _data/students.yml (phd, undergraduate, former).
   Each student: name, role, period, optional status, url, photo.
   - photo: file name in assets/img/students/ (e.g. "seokchan.jpg"); without it,
     a round badge with the initials is shown (first name parts + last name:
@@ -20,6 +20,8 @@
             {% assign heading = 'PhD students' %}
           {% elsif key == 'undergraduate' %}
             {% assign heading = 'Undergraduate students' %}
+          {% elsif key == 'former' %}
+            {% assign heading = 'Former students' %}
           {% else %}
             {% assign heading = key | capitalize %}
           {% endif %}

@@ -755,6 +755,8 @@
     function applyNow(i) {
       setActive(i);
       if (search) search.value = "";
+      var status = document.getElementById("bibsearch-status");
+      if (status) status.textContent = "";
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
       if (window.CSS && CSS.highlights) CSS.highlights.clear();
       document.querySelectorAll(".bibliography, .unloaded").forEach(function (el) {

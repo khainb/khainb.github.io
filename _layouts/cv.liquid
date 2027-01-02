@@ -3,51 +3,45 @@ layout: default
 ---
 {% unless site.data.resume %}
   <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            {% if page.cv_pdf contains '://' %}
-              href="{{ page.cv_pdf }}"
-            {% else %}
-              href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
-            {% endif %}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-          </a>
+    <header class="post-header cv-header">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.cv_pdf %}
+        {% if page.cv_pdf contains '://' %}
+          <a class="cv-download" href="{{ page.cv_pdf }}" target="_blank" rel="noopener noreferrer">
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>Download PDF</a>
+        {% else %}
+          <a class="cv-download" href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}" download="Khai_Nguyen_CV.pdf">
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>Download PDF</a>
         {% endif %}
-      </h1>
+      {% endif %}
       {% if page.description %}
         <p class="post-description">{{ page.description }}</p>
       {% endif %}
     </header>
 
     <article>
+      <p class="cv-intro">
+        My papers are on the <a href="{{ '/publications/' | relative_url }}">Publications</a> page and my courses on the
+        <a href="{{ '/teaching/' | relative_url }}">Teaching</a> page.
+      </p>
       <div class="cv">
         {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
-              {% endif %}
-            </div>
-          </div>
+          <section class="cv-section">
+            <h2 class="cv-heading">{{ entry.title }}</h2>
+            {% if entry.type == 'list' %}
+              {% include cv/list.liquid %}
+            {% elsif entry.type == 'map' %}
+              {% include cv/map.liquid %}
+            {% elsif entry.type == 'nested_list' %}
+              {% include cv/nested_list.liquid %}
+            {% elsif entry.type == 'time_table' %}
+              {% include cv/time_table.liquid %}
+            {% elsif entry.type == 'list_groups' %}
+              {% include cv/list_groups.liquid %}
+            {% else %}
+              {{ entry.contents }}
+            {% endif %}
+          </section>
         {% endfor %}
       </div>
     </article>

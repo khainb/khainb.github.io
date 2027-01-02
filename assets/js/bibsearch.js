@@ -1,8 +1,21 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Says how many papers match, so a search without results is not a blank page.
+  const updateStatus = (searchTerm) => {
+    const status = document.getElementById("bibsearch-status");
+    if (!status) return;
+    if (!searchTerm) {
+      status.textContent = "";
+      return;
+    }
+    const count = document.querySelectorAll(".bibliography > li:not(.unloaded)").length;
+    status.textContent = count === 0 ? `No papers match "${searchTerm}"` : `${count} ${count === 1 ? "paper matches" : "papers match"} "${searchTerm}"`;
+  };
+
   // actual bibsearch logic
   const filterItems = (searchTerm) => {
+    updateStatus("");
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
 
     // highlight-search-term
@@ -48,6 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("unloaded");
       }
     });
+    updateStatus(searchTerm);
   };
 
   const updateInputField = () => {

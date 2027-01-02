@@ -28,6 +28,7 @@ $(document).ready(function () {
     Toc.init($myNav);
     $("body").scrollspy({
       target: navSelector,
+      offset: 100, // count a section as reached when it is just below the fixed navbar
     });
   }
 

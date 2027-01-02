@@ -1400,6 +1400,6 @@ ninja-keys::part(ninja-input-wrapper) {
 
 // highlight-search-term
 ::highlight(search) {
-  background-color: var(--global-theme-color);
-  color: var(--global-text-color);
+  background-color: #f6e3a1; // pale gold with dark text: readable in light and dark mode
+  color: #1d1d1f;
 }

@@ -33,7 +33,7 @@
   color: "#B5501A"
 
 "ICASSP":
-  url: https://2023.ieeeicassp.org/
+  url: https://ieeeicassp.org/
   color: "#8F6710"
 
 "FnTCGV":
@@ -41,8 +41,11 @@
   color: "#2B6CB0"
 
 "JCGS":
-  url: https://www.nowpublishers.com/cgv
+  url: https://www.tandfonline.com/journals/ucgs20
   color: "#0B6E99"
+
+Book:
+  color: "#6B4F3A"
 
 Preprint:
   color: "#5B6670"

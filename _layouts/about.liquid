@@ -98,8 +98,9 @@ layout: default
       {% include newsletter.liquid center=true %}
     {% endif %}
 
-    <!-- Visitor map (MapMyVisitors) -->
-    <div class="visitor-map">
+    <!-- Visitor counter (MapMyVisitors): counts visits, the map itself is hidden (see
+         .visitor-map in _custom.scss). -->
+    <div class="visitor-map" aria-hidden="true">
       <script
         type="text/javascript"
         id="mapmyvisitors"

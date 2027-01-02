@@ -1,4 +1,4 @@
-# Advisees and research assistants, split by level.
+# Advisees and research assistants, split by level; "former" holds past students.
 # Add entries with: name, role, period, optional status, and optional url.
 # period: year range like "2024–2026" or a single year.
 # status: current status, e.g. "Current", "Alumni", "Graduated 2024", "On leave"
@@ -36,6 +36,7 @@ undergraduate:
     period: "2025-Now"
     status:  Qualcomm AI Resident
 
+former:
   - name: Hai Nguyen
     photo: hai-nguyen.jpg
     role: Undergraduate Student at HUST
